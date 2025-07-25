@@ -1,27 +1,59 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MyCalc</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css" />
     <script src="main.js" defer></script>
-</head>
-<body>
+  </head>
+  <body>
     <nav class="nav">
-        <div class="nav__container">
-            <ul class="nav__list">
-                <!-- this should be centered -->
-                <!-- reads from left to right -->
-                <img src="#" alt="icon shaped as a calculator" class="nav__page-title-icon">
-                <!-- icon should be slightly taller than nav title -->
+      <div class="nav__container">
+        <ul class="nav__list">
+          <!-- this should be centered -->
+          <!-- reads from left to right -->
+          <img
+            src="#"
+            alt="icon shaped as a calculator"
+            class="nav__page-title-icon"
+          />
+          <!-- icon should be slightly taller than nav title -->
 
-                <!-- this should on the far left, with slight margin -->
-                <li class="nav__list-item">MyCalc</li>
-                
-                <li class="nav__list-item">About</li>
-            </ul>
-        </div>
+          <!-- this should on the far left, with slight margin -->
+          <li class="nav__list-item">MyCalc</li>
+
+          <li class="nav__list-item">About</li>
+        </ul>
+      </div>
     </nav>
-</body>
+    <main class="main">
+      <div class="main__calc-container">
+        <!-- reminder to investigate what is 'aria-disabled' -->
+        <input type="text" class="main__calc-display" disabled />
+        <div class="main__calc-buttons-grid">
+          <div class="main__num-buttons">
+            <button>9</button>
+            <button>8</button>
+            <button>7</button>
+            <button>6</button>
+            <button>5</button>
+            <button>4</button>
+            <button>3</button>
+            <button>2</button>
+            <button>1</button>
+            <button>.</button>
+            <button>0</button>
+          </div>
+          <div class="main__operations-buttons">
+            <button>&divide;</button>
+            <button>X</button>
+            <button>-</button>
+            <button>+</button>
+          </div>
+          <button class="main__result-button">=</button>
+        </div>
+      </div>
+    </main>
+  </body>
 </html>
