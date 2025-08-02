@@ -89,3 +89,5 @@ let themes = [
     monokaiDevTheme, matrixHackerTheme, pastelDreamTheme,
     gameboyRetroTheme, solarizedLightTheme
 ]
+
+export { themes }; 
