@@ -1,0 +1,15 @@
+# File systems (Windows / macOS)
+Thumbs.db
+.DS_Store
+
+# IDE config files
+.vscode/
+.idea/
+*.code-workspace
+
+# Temporary files
+*.log
+*.tmp
+
+# Browser Cache
+.cache/
