@@ -4,56 +4,140 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MyCalc</title>
-    <link rel="stylesheet" href="styles.css" />
-    <script src="main.js" defer></script>
+    <link rel="stylesheet" href="pages/index.css" />
+    <script src="main.js" type="module" defer></script>
   </head>
   <body>
+    <div class="opaque"></div>
+    <form class="personalize-form">
+      <div class="personalize-form__container">
+        <h1 class="personalize-form__title">Personalize</h1>
+        <div class="personalize-form__color-theme">
+          <label for="color-theme" class="personalize-form__label">Select theme:</label>
+          <select
+            name="color-theme"
+            class="personalize-form__select"
+            id="color-theme"
+          >
+            <option>MyCalc Theme</option>
+            <option>iOS Classic</option>
+            <option>Night Mode</option>
+            <option>Monokai Dev</option>
+            <option>Matrix Hacker</option>
+            <option>Pastel Dream</option>
+            <option>GameBoy Retro</option>
+            <option>Solarized Light</option>
+          </select>
+          <p class="personalize-form__current-theme" id="current-theme">Current theme:</p>
+          <div class="personalize-form__current-colors">
+            <input type="color" name="operator-buttons-color" id="op-bttns-color" disabled>
+            <p class="personalize-form__color-paragraph">Operator buttons color:</p>
+            <input type="color" name="digits-buttons-color" id="digit-bttns-color" disabled>
+            <p class="personalize-form__color-paragraph">Digits buttons color:</p>
+            <input type="color" name="background-color" id="background-color" disabled>
+            <p class="personalize-form__color-paragraph">Background color:</p>
+            <input type="color" name="border-color" id="border-color" disabled>
+            <p class="personalize-form__color-paragraph">Border color:</p>
+          </div>
+        </div>
+        <div class="personalize-form__buttons-div">
+          <button class="personalize-form__btn" id="apply">Apply</button>
+          <button class="personalize-form__btn" id="reset">Reset</button>
+          <button class="personalize-form__btn" id="cancel">Cancel</button>
+        </div>
+      </div>
+    </form>
     <nav class="nav">
       <div class="nav__container">
-        <ul class="nav__list">
-          <!-- this should be centered -->
-          <!-- reads from left to right -->
-          <img
-            src="#"
-            alt="icon shaped as a calculator"
-            class="nav__page-title-icon"
+        <!-- this should be centered -->
+        <!-- reads from left to right -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="nav__page-title-icon"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M15.75 15.75V18m-7.5-6.75h.008v.008H8.25v-.008Zm0 2.25h.008v.008H8.25V13.5Zm0 2.25h.008v.008H8.25v-.008Zm0 2.25h.008v.008H8.25V18Zm2.498-6.75h.007v.008h-.007v-.008Zm0 2.25h.007v.008h-.007V13.5Zm0 2.25h.007v.008h-.007v-.008Zm0 2.25h.007v.008h-.007V18Zm2.504-6.75h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V13.5Zm0 2.25h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V18Zm2.498-6.75h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V13.5ZM8.25 6h7.5v2.25h-7.5V6ZM12 2.25c-1.892 0-3.758.11-5.593.322C5.307 2.7 4.5 3.65 4.5 4.757V19.5a2.25 2.25 0 0 0 2.25 2.25h10.5a2.25 2.25 0 0 0 2.25-2.25V4.757c0-1.108-.806-2.057-1.907-2.185A48.507 48.507 0 0 0 12 2.25Z"
           />
-          <!-- icon should be slightly taller than nav title -->
-
-          <!-- this should on the far left, with slight margin -->
-          <li class="nav__list-item">MyCalc</li>
-
-          <li class="nav__list-item">About</li>
-        </ul>
+        </svg>
+        <h1 class="nav__page-title">MyCalc</h1>
       </div>
+      <button class="nav__button" id="personalize">Personalize</button>
+      <button class="nav__button" id="about">About</button>
     </nav>
     <main class="main">
       <div class="main__calc-container">
         <!-- reminder to investigate what is 'aria-disabled' -->
-        <input type="text" class="main__calc-display" disabled />
-        <div class="main__calc-buttons-grid">
+        <input
+          id="num-display"
+          type="text"
+          class="main__calc-display"
+          placeholder="0"
+          disabled
+          max="10"
+        />
+        <div class="main__calc-buttons">
           <div class="main__num-buttons">
-            <button>9</button>
-            <button>8</button>
-            <button>7</button>
-            <button>6</button>
-            <button>5</button>
-            <button>4</button>
-            <button>3</button>
-            <button>2</button>
-            <button>1</button>
-            <button>.</button>
-            <button>0</button>
+            <button class="main__num-button">9</button>
+            <button class="main__num-button">8</button>
+            <button class="main__num-button">7</button>
+            <button class="main__num-button">6</button>
+            <button class="main__num-button">5</button>
+            <button class="main__num-button">4</button>
+            <button class="main__num-button">3</button>
+            <button class="main__num-button">2</button>
+            <button class="main__num-button">1</button>
+            <button class="main__num-button">.</button>
+            <button class="main__num-button">0</button>
+            <button class="main__num-button">&plusmn;</button>
           </div>
           <div class="main__operations-buttons">
-            <button>&divide;</button>
-            <button>X</button>
-            <button>-</button>
-            <button>+</button>
+            <div class="main__operation-buttons-grid">
+              <button class="main__all-clear-btn main__all-clear-btn--disabled">
+                AC
+              </button>
+              <button class="main__clear-btn main__clear-btn--disabled">
+                C
+              </button>
+
+              <button
+                class="main__operation-button main__operation-button--multiply"
+              >
+                &times;
+              </button>
+              <button
+                class="main__operation-button main__operation-button--division"
+              >
+                &divide;
+              </button>
+              <button
+                class="main__operation-button main__operation-button--add"
+              >
+                &plus;
+              </button>
+              <button
+                class="main__operation-button main__operation-button--substract"
+              >
+                &minus;
+              </button>
+              <button class="main__result-button main__result-button--hover">
+                &equals;
+              </button>
+            </div>
           </div>
-          <button class="main__result-button">=</button>
         </div>
       </div>
     </main>
+    <footer class="footer">
+      <p class="footer__paragraph">
+        &copy; 2025 MyCalc |
+        <a href="https://github.com/AlePascal-Front">Link to Github</a>
+      </p>
+    </footer>
   </body>
 </html>
