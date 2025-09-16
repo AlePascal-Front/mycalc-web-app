@@ -1,0 +1,11 @@
+.footer {
+  width: 100%;
+  height: auto;
+  padding-bottom: 5px;
+}
+
+.footer__paragraph {
+  font-weight: 500;
+  font-size: 1.5rem;
+  text-align: center;
+}

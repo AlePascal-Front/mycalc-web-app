@@ -1,0 +1,308 @@
+.main {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.main__calc-container {
+  width: 40%;
+  height: 50%;
+
+  /* setting up flex in order to set
+  result button on bottom */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  box-shadow: 3px 3px 3px 0px rgba(0, 0, 0, 0.3);
+  border: 3px solid #8d8d8d;
+  background-color: #f0f0f0;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.main__calc-display {
+  padding: 10px;
+  margin-bottom: 10px;
+  width: 100%;
+  border-radius: 10px;
+  font-size: 1.50rem;
+  font-weight: 900;
+  height: 20%;
+  direction: ltr;
+  text-align: right;
+}
+
+.main__calc-buttons {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.main__num-buttons {
+  display: grid;
+  width: 50%;
+  height: 100%;
+
+  /* make num buttons expand to take parent's space */
+  grid-template-rows: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 10px;
+}
+
+.main__num-button {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  /* box-shadow: 3px 3px 3px 0px rgba(0, 0, 0, 0.30); */
+  color: #000;
+  border: 3px solid #8d8d8d;
+  /* padding: 20px; */
+  font-size: 1.5rem;
+  font-weight: 900;
+  cursor: pointer;
+  background-color: #fff;
+}
+
+/* maybe I should pile multiple hover effects*/
+.main__num-button:hover {
+  background-color: #d2d2d2;
+}
+
+.main__operations-buttons {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  height: 100%;
+  gap: 15px;
+
+  /* utilizes available space */
+  flex-grow: 1;
+}
+
+.main__operation-buttons-grid {
+  display: grid;
+  width: 80%;
+  height: 100%;
+  align-self: center;
+
+  /* make num buttons expand to take parent's space */
+  grid-template-rows: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.main__result-button {
+  /* make result button expand to take two whole columns */
+  grid-column: span 2;
+
+  height: 100%;
+  width: 100%;
+}
+
+/* styles are repetitive so I will put them seperated by commas */
+
+.main__all-clear-btn,
+.main__clear-btn,
+.main__result-button {
+  background-color: #d2d2d2;
+  color: #8d8d8d;
+  border: 3px solid #8d8d8d;
+  border-radius: 10px;
+  font-size: 1.5rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+.main__result-button--hover:hover,
+.main__all-clear-btn:hover,
+.main__clear-btn:hover {
+  cursor: pointer;
+  background-color: #8d8d8d;
+  color: #d2d2d2;
+}
+
+.main__operation-button {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  padding: 0;
+  background-color: #ffdb58;
+  color: #000;
+  font-size: 1.5rem;
+  /* box-shadow: 3px 3px 3px 0px rgba(0, 0, 0, 0.30); */
+  border: 3px solid #8d8d8d;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.main__operation-button:hover {
+  cursor: pointer;
+  background-color: #ffdb57aa;
+}
+
+.main__num-button:active,
+.main__operation-button:active,
+.main__all-clear-btn:active,
+.main__clear-btn:active,
+.main__result-button:active {
+  transform: scale(0.95);
+}
+
+.main__alert-paragraph {
+  margin-left: 10px;
+  color: red;
+  font-weight: 900;
+  padding: 0;
+  margin: 0;
+}
+
+/* start declaring styles for all available themes */
+/* "ios classic" theme*/
+.main__ios-classic-operation-button {
+  background-color: #f1a33c;
+}
+
+.main__ios-classic-operation-button:hover {
+  background-color: #f0cb9b;
+}
+
+.main__ios-classic-digits {
+  background-color: #505050;
+}
+
+.main__ios-classic-calc-background {
+  background-color: #000;
+}
+
+.main__ios-classic-border {
+  border: 3px solid #1c1c1c;
+}
+
+/* "night mode" theme */
+.main__night-mode-operation-button {
+  background-color: #8f93a2;
+}
+
+.main__night-mode-operation-button:hover {
+  background-color: #adb1c1;
+}
+
+.main__night-mode-digits {
+  background-color: #2e2e2e;
+}
+
+.main__night-mode-calc-background {
+  background-color: #121212;
+}
+
+.main__night-mode-boder {
+  border: 3px solid #2b2b2b;
+}
+
+/* "monokai dev" theme */
+.main__monokai-dev-operation-button {
+  background-color: #f92672;
+}
+
+.main__monokai-dev-operation-button:hover {
+  background-color: #fd689e;
+}
+
+.main__monokai-dev-digits {
+  background-color: #66d9ef;
+}
+
+.main__monokai-dev-calc-background {
+  background-color: #272822;
+}
+
+.main__monokai-dev-border {
+  border: 3px solid #75715e;
+}
+
+/* "matrix hacker" theme */
+.main__matrix-hacker-operation-button {
+  background-color: #39ff14;
+}
+
+.main__matrix-hacker-operation-button:hover {
+  background-color: #29b80f;
+}
+
+.main__matrix-hacker-digits {
+  background-color: #0aff0a;
+}
+
+.main__matrix-hacker-calc-background {
+  background-color: #000;
+}
+
+.main__matrix-hacker-border {
+  border: 3px solid #006400;
+}
+
+/* "pastel dream" theme */
+.main__pastel-dream-operation-button {
+  background-color: #ffc8dd;
+}
+
+.main__pastel-dream-operation-button:hover {
+  background-color: #ffe1ec;
+}
+
+.main__pastel-dream-digits {
+  background-color: #bde0fe;
+}
+
+.main__pastel-dream-calc-background {
+  background-color: #fef6f9;
+}
+
+.main__pastel-dream-border {
+  border: 3px solid #d8e2dc;
+}
+
+/* "gameboy retro" theme */
+.main__gameboy-retro-operation-button {
+  background-color: #9bbc0f;
+}
+
+.main__gameboy-retro-operation-button:hover {
+  background-color: #7d970c;
+}
+
+.main__gameboy-retro-digits {
+  background-color: #8bac0f;
+}
+
+.main__gameboy-retro-calc-background {
+  background-color: #0f380f;
+}
+
+.main__gameboy-retro-border {
+  border: 3px solid #306230;
+}
+
+/* "solarized light" theme */
+.main__solarized-light-operation-button {
+  background-color: #268bd2;
+}
+
+.main__solarized-light-operation-button:hover {
+  background-color: #30a8fe;
+}
+
+.main__solarized-light-digits {
+  background-color: #2aa198;
+}
+
+.main__solarized-light-calc-background {
+  background-color: #fdf6e3;
+}
+
+.main__solarized-light-border {
+  border: 3px solid #eee8d5;
+}
