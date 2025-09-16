@@ -26,15 +26,15 @@
   padding: 20px;
 }
 
+.personalize-form__title {
+  margin-bottom: 0;
+}
+
 .personalize-form__color-theme {
   display: flex;
   flex-direction: column;
   -ms-flex-direction: column;
   flex-grow: 1.5;
-}
-
-.personalize-form__title {
-  margin-bottom: 0;
 }
 
 .personalize-form__select {
@@ -43,6 +43,29 @@
   box-shadow: 0 0 0 1px #000;
   outline-color: transparent; /* for high contrast modes */
   transition: 0.1s;
+  outline: 1px solid #2f2f2f;
+}
+
+.personalize-form__current-colors {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.personalize-form__inner-container {
+  display: flex;
+  width: auto;
+  height: auto;
+}
+
+.personalize-form__color-paragraph {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.personalize-form__color {
+  margin-left: 10px;
+  border-radius: 2px;
   outline: 1px solid #2f2f2f;
 }
 
