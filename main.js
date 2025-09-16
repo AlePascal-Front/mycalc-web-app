@@ -325,6 +325,24 @@ let chosen;
 
 selectOptions.addEventListener("change", () => {
   chosen = getChosenOption();
+  let colorsParagraphs = Array.from(
+    document.querySelectorAll(".personalize-form__color-paragraph")
+  );
+  currentTheme = themes.find((t) => t._getThemeName() === chosen);
+
+  colorsParagraphs[0].textContent =
+    colorsParagraphs[0].textContent +
+    currentTheme._getColorMap()[currentTheme._getOperatorButtonsColor()];
+  colorsParagraphs[1].textContent =
+    colorsParagraphs[1].textContent +
+    currentTheme._getColorMap()[currentTheme._getDigitsButtonsColor()];
+  colorsParagraphs[2].textContent =
+    colorsParagraphs[2].textContent +
+    currentTheme._getColorMap()[currentTheme._getBackgroundColor()];
+  colorsParagraphs[3].textContent =
+    colorsParagraphs[3].textContent +
+    currentTheme._getColorMap()[currentTheme._getBorderColor()];
+
   selected = getCurrentOptionIndex();
 });
 
