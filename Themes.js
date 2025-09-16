@@ -11,24 +11,40 @@ class Themes {
         return this.themeName;
     }
 
-    _setTheme(oldBackgroundColor, oldOperatorButtonsColor, oldDigitsButtonsColor, oldBorderColor) {
-        oldBackgroundColor = this.backgroundColor;
-        oldOperatorButtonsColor = this.operatorButtonsColor;
-        oldDigitsButtonsColor = this.digitsButtonsColor;
-        oldBorderColor = this.borderColor;
+    _getOperatorButtonsColor() {
+        return this.operatorButtonsColor;
+    }
+
+    _getDigitsButtonsColor() {
+        return this.digitsButtonsColor;
+    }
+
+    _getBackgroundColor() {
+        return this.backgroundColor;
+    }
+
+    _getBorderColor() {
+        return this.borderColor;
+    }
+
+    _displayColors() {
+        document.getElementById("op-bttns-color").value = this._getOperatorButtonsColor();
+        document.getElementById("digit-bttns-color").value = this._getDigitsButtonsColor();
+        document.getElementById("background-color").value = this._getBackgroundColor();
+        document.getElementById("border-color").value = this._getBorderColor();
     }
 }
 
 /* default theme */
-let myCalcTheme = new Themes(
+const myCalcTheme = new Themes(
     "MyCalc Theme",
-    "#ffdb58",
+    "#ffdb58ff",
     "#fff",
     "#f0f0f0",
     "#8d8d8d"
 )
 
-let iosTheme = new Themes(
+const iosTheme = new Themes(
     "iOS Classic",
     "#f1a33c",
     "#505050",
@@ -36,7 +52,7 @@ let iosTheme = new Themes(
     "#1c1c1c"
 )
 
-let nightModeTheme = new Themes(
+const nightModeTheme = new Themes(
     "Night Mode",
     "#8f93a2",
     "#2e2e2e",
@@ -44,7 +60,7 @@ let nightModeTheme = new Themes(
     "#2b2b2b"
 )
 
-let monokaiDevTheme = new Themes(
+const monokaiDevTheme = new Themes(
     "Monokai Dev",
     "#f92672",
     "#66d9ef",
@@ -52,7 +68,7 @@ let monokaiDevTheme = new Themes(
     "#75715e"
 )
 
-let matrixHackerTheme = new Themes(
+const matrixHackerTheme = new Themes(
     "Matrix Hacker",
     "#39ff14",
     "#0aff0a",
@@ -60,7 +76,7 @@ let matrixHackerTheme = new Themes(
     "#006400"
 )
 
-let pastelDreamTheme = new Themes(
+const pastelDreamTheme = new Themes(
     "Pastel Dream",
     "ffc8dd",
     "#bde0fe",
@@ -68,7 +84,7 @@ let pastelDreamTheme = new Themes(
     "#d8e2dc"
 )
 
-let gameboyRetroTheme = new Themes(
+const gameboyRetroTheme = new Themes(
     "Gameboy Retro",
     "#9bbc0f",
     "#8bac0f",
@@ -76,7 +92,7 @@ let gameboyRetroTheme = new Themes(
     "#306230"
 )
 
-let solarizedLightTheme = new Themes(
+const solarizedLightTheme = new Themes(
     "Solarized Light",
     "#268bd2",
     "#2aa198",
@@ -84,10 +100,8 @@ let solarizedLightTheme = new Themes(
     "#eee8d5"
 )
 
-let themes = [
+export const themes = [
     myCalcTheme, iosTheme, nightModeTheme, 
     monokaiDevTheme, matrixHackerTheme, pastelDreamTheme,
     gameboyRetroTheme, solarizedLightTheme
 ]
-
-export { themes }; 
