@@ -1,3 +1,6 @@
 @import url("../vendor/normalize.css");
+@import url("../blocks/opaque.css");
 @import url("../blocks/nav.css");
-@import url("../blocks/nav.css");
+@import url("../blocks/main.css");
+@import url("../blocks/personalize-form.css");
+@import url("../blocks/footer.css");
