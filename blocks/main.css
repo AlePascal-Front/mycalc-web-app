@@ -316,3 +316,13 @@
 .main__solarized-light-border {
   border: 3px solid #eee8d5;
 }
+
+@media screen and (max-width: 933px) and (min-width: 430px) {
+  .main {
+    width: 100%;
+    padding: 0 10px 0 15px;
+  }
+  .main__calc-container {
+    width: 100%;
+  }
+}
