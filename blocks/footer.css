@@ -8,3 +8,14 @@
   font-size: 1.5rem;
   text-align: center;
 }
+
+@media screen and (max-width: 933px) and (min-width: 430px) {
+  .footer {
+    width: 100%;
+    padding: 0 15px 0 15px;
+  }
+
+  .footer__paragraph {
+    margin-bottom: auto;
+  }
+}
