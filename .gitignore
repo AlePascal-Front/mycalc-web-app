@@ -13,3 +13,6 @@ Thumbs.db
 
 # Browser Cache
 .cache/
+
+# misc files
+./todo-notes.txt
