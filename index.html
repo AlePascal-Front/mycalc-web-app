@@ -92,7 +92,6 @@
             </div>
           </div>
         </div>
-        <div class="personalize-form__buttons-div">
           <button class="personalize-form__btn" id="apply">Apply</button>
           <button class="personalize-form__btn" id="reset">Reset</button>
           <button class="personalize-form__btn" id="cancel">Cancel</button>
@@ -123,6 +122,7 @@
       <button class="nav__button" id="about">About</button>
     </nav>
     <main class="main">
+      <div class="logger-container"></div>
       <div class="main__calc-container">
         <!-- reminder to investigate what is 'aria-disabled' -->
         <input
@@ -130,7 +130,6 @@
           type="text"
           class="main__calc-display"
           placeholder="0"
-          disabled
           max="10"
         />
         <div class="main__calc-buttons">
@@ -191,5 +190,11 @@
         <a href="https://github.com/AlePascal-Front">Link to Github</a>
       </p>
     </footer>
+    <template id="log-template">
+      <div class="logger-container__info">
+        <div class="logger-container__result"></div>
+        <div class="logger-container__expression"></div>
+      </div>
+    </template>
   </body>
 </html>
