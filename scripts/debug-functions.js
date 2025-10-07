@@ -1,3 +1,9 @@
+/**
+ * utility function that watches for changes made to an element in the DOM and logs changes
+ * @param {string[]} selectorList - classes to watch out a mutation for 
+ * @param {number} ms - time in miliseconds for which to wait between notifications 
+ * @returns 
+ */
 function watchMutationsFor(
   selectorList = [
     ".main__calc-container",

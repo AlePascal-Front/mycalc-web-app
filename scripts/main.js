@@ -15,6 +15,7 @@ const personalizeForm = document.querySelector(".personalize-form");
 const selectOptions = document.getElementById("color-theme");
 const opaque = document.querySelector(".opaque");
 const currentThemePara = document.getElementById("current-theme");
+const loggerContainer = document.querySelector(".logger-container");
 
 let currentNumInDisplay = toString(numDisplay.value);
 let operatorsRegExp = /[+\−×÷]/g; /* '//' is key to declare reg exp */
@@ -41,6 +42,7 @@ document.body.style.overflow = "visible";
 let minusPlusButton = numButtonsArray.pop();
 let currentTheme =
   themes[themes.findIndex((t) => t._getThemeName() === "MyCalc Theme")];
+let logger = {};
 
 function showHidePersonalizeForm() {
   debugger;
@@ -101,6 +103,12 @@ function getNewTheme(c) {
   return themes[themes.findIndex((t) => t._getThemeName() === c)];
 }
 
+/**
+ * function that handles updating the calculator display and also
+ * handles situation when there's already a '.' in the display.
+ * @param {string} val - symbol inputted by the user 
+ * @returns {void}
+ */
 function updateDisplay(val) {
   if (isMaxInput) return;
 
@@ -133,6 +141,10 @@ function updateDisplay(val) {
   currentNumInDisplay += input;
 }
 
+/**
+ * Checks each sign in the expression and computes a result based on it.
+ * @returns {number} The result of the operation
+ */
 function performOperation() {
   debugger;
   console.log(currentNumInDisplay);
@@ -177,6 +189,9 @@ function performOperation() {
   return result;
 }
 
+/**
+ * Deletes last number or operation sign in the current expression.
+ */
 function deleteLastNum() {
   currentNumInDisplay = currentNumInDisplay.slice(
     0,
@@ -188,6 +203,9 @@ function deleteLastNum() {
   if (alertParagraph !== undefined && !isMaxInput) alertParagraph.remove();
 }
 
+/**
+ * Clears the display of the calculator. 
+ */
 function doAllClear() {
   currentNumInDisplay = "";
   numDisplay.value = currentNumInDisplay;
@@ -196,6 +214,10 @@ function doAllClear() {
   if (alertParagraph !== undefined && !isMaxInput) alertParagraph.remove();
 }
 
+/**
+ * Appends operation sign to the current expression in display.
+ * @param {string} val - Operation sign to be appended
+ */
 function appendOperationSign(val) {
   if (didWeReturnResult) {
     numDisplay.value = "0" + val.textContent.trim();
@@ -206,6 +228,10 @@ function appendOperationSign(val) {
   currentNumInDisplay += trimmedString;
 }
 
+/**
+ * checks whether we have exactly 6 numbers in an expression
+ * and based on that computes an alert paragraph for the user.
+ */
 function handleMaxInput() {
   if (currentNumInDisplay.split(operatorsRegExp).length === 6) {
     isMaxInput = true;
@@ -216,6 +242,10 @@ function handleMaxInput() {
   }
 }
 
+/**
+ * Gets an array with classes made for styling each element.
+ * @returns {Array} Array containing classes for each theme
+ */
 function getStylesClasses() {
   return {
     "iOS Classic": [
@@ -268,6 +298,11 @@ function getAllThemeClasses() {
   return Object.values(styles).flat();
 }
 
+/**
+ * Utility function that handles cases to ensure that x variable is always an array of elements
+ * @param {Element | Element[] | NodeList | HTMLCollection} elemOrList - List or single element which will be evaluated whether its a node list or array of elements 
+ * @returns {Element[]}
+ */
 function toNodeArray(elemOrList) {
   if (!elemOrList) return [];
   if (elemOrList instanceof NodeList || elemOrList instanceof HTMLCollection)
@@ -276,6 +311,13 @@ function toNodeArray(elemOrList) {
   return [elemOrList];
 }
 
+/**
+ * Configures styles for every given element
+ * @param {Element[] | Element} elem - One or various DOM elements to modify
+ * @param {string[] | string} newClasses - New classes to be applied
+ * @param {Themes[]} allThemes - List or set of available themes 
+ * @returns {void} 
+ */
 function setUpStyleClasses(elem, newClasses, allThemes = []) {
   const nodes = toNodeArray(elem);
   const classes = Array.isArray(newClasses) ? newClasses : [newClasses];
@@ -287,6 +329,11 @@ function setUpStyleClasses(elem, newClasses, allThemes = []) {
   });
 }
 
+/**
+ * Setups a consistent path to set up a selected theme by the user
+ * @param {string} newT 
+ * @returns {void}
+ */
 function setNewStyles(newT) {
   debugger;
   if (newT === undefined || newT === null) {
@@ -305,32 +352,15 @@ function setNewStyles(newT) {
   numBtns = numBtns.concat([minusPlusButton]);
   const main = document.querySelector(".main__calc-container");
 
-  // set new class to operations buttons
-  // use toggle ???
-
-  /* assume that it is safe to toggle class names */
-  // let readyToSwitch = true;
-  // opBttnsClasses.forEach((clss) => {
-  //   if (clss === stylesArray[0]) readyToSwitch = false;
-  //   else if (clss === stylesArray[1]) readyToSwitch = false;
-  //   else if (clss === stylesArray[2]) readyToSwitch = false;
-  //   else if (clss === stylesArray[3]) readyToSwitch = false;
-  // });
-
   setUpStyleClasses(opButtons, stylesArray[0], allThemes);
   setUpStyleClasses(numBtns, stylesArray[1], allThemes);
   setUpStyleClasses(main, [stylesArray[2], stylesArray[3]], allThemes);
   didWeChangeTheme = true;
   console.log("theme applied correctly");
-  // numButtons.forEach((numBtn) => {
-  //   numBtn.style.backgroundColor = newT;
-  // });
+}
 
-  // operationButtons.forEach((opBtn) => {
-  //   opBtn.style.backgroundColor = newT._getOperatorButtonsColor();
-  // });
-
-  // mainContainer.style.backgroundColor = newT._getBackgroundColor();
+function getTemplate(id) {
+  return document.getElementById(id).content.cloneNode(true);
 }
 
 function getCurrentOptionIndex() {
@@ -339,6 +369,16 @@ function getCurrentOptionIndex() {
 
 function getChosenOption() {
   return selectOptions.options[selectOptions.selectedIndex].text;
+}
+
+function sendToLogger(result, expression) {
+  const loggerTemplate = getTemplate("log-template");
+  const expressionParagraph = loggerTemplate.querySelector(".logger-container__expression");
+  const loggerResult = loggerTemplate.querySelector(".logger-container__result");
+  
+  expressionParagraph.textContent = expression;
+  loggerResult.textContent = `${result} =`;
+  loggerContainer.prepend(loggerTemplate);
 }
 
 // start to add eventListeners
@@ -387,6 +427,7 @@ resultButton.addEventListener("click", () => {
   }
   numDisplay.value = result;
   updateResultBool();
+  sendToLogger(result, currentNumInDisplay);
   currentNumInDisplay = "";
 });
 
