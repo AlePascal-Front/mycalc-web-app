@@ -1,3 +1,14 @@
+/**
+ * Represents available themes for the user.
+ * @class
+ * @param {string} themeName - The name of the theme
+ * @param {string} operatorButtonsColor - Hex code color for operator buttons
+ * @param {string} digitsButtonsColor - Hex code color digits buttons
+ * @param {string} backgroundColor - Hex code color for background color
+ * @param {string} borderColor - Hex code color for border color
+ * @param {string} deleteBtnsAndResultColor - Hex code color for delete buttons and result
+ * @param {Map} cMap - Map with keys that represent the hex code of x color and then a value which points to its name
+ */
 class Themes {
   constructor(
     themeName,
@@ -45,15 +56,15 @@ class Themes {
     return this.colorMap;
   }
 
-  _displayColors() {
-    document.getElementById("op-bttns-color").value =
-      this._getOperatorButtonsColor();
-    document.getElementById("digit-bttns-color").value =
-      this._getDigitsButtonsColor();
-    document.getElementById("background-color").value =
-      this._getBackgroundColor();
-    document.getElementById("border-color").value = this._getBorderColor();
-  }
+  // _displayColors() {
+  //   document.getElementById("op-bttns-color").value =
+  //     this._getOperatorButtonsColor();
+  //   document.getElementById("digit-bttns-color").value =
+  //     this._getDigitsButtonsColor();
+  //   document.getElementById("background-color").value =
+  //     this._getBackgroundColor();
+  //   document.getElementById("border-color").value = this._getBorderColor();
+  // }
 }
 
 /* default theme */
