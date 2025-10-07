@@ -1,0 +1,46 @@
+.logger-container {
+  width: 30%;
+  height: 300px;
+  background-color: #fff;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  border: 3px solid #8d8d8d;
+  overflow-y: scroll;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  bottom: 3px;
+  overflow-y: auto;
+  white-space: nowrap;
+}
+
+.logger-container__info {
+  width: 100%;
+  height: auto;
+  overflow: auto;
+  border: 1px solid #8d8d8d;
+  display: flex;
+  padding: 10px;
+  margin: 0;
+}
+
+.logger-container__wrapper {
+  width: 100%;
+  height: auto;
+  overflow-y: scroll;
+}
+
+.logger-container__info:hover {
+  background-color: rgba(128, 128, 128, 0.1);
+  cursor: pointer;
+}
+
+.logger-container__info:last-of-type {
+  margin-bottom: 5px;
+}
+
+.logger-container__result,
+.logger-container__expression {
+  font-size: 1.5rem;
+}
