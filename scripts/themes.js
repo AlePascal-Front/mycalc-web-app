@@ -7,9 +7,19 @@
  * @param {string} backgroundColor - Hex code color for background color
  * @param {string} borderColor - Hex code color for border color
  * @param {string} deleteBtnsAndResultColor - Hex code color for delete buttons and result
- * @param {Map} cMap - Map with keys that represent the hex code of x color and then a value which points to its name
+ * @param {Map<string, string>} cMap - Map with keys that represent the hex code of x color and then a value which points to its name
  */
 class Themes {
+  /**
+   * 
+   * @param {string} themeName 
+   * @param {string} operatorButtonsColor 
+   * @param {string} digitsButtonsColor 
+   * @param {string} backgroundColor 
+   * @param {string} borderColor 
+   * @param {string} deleteBtnsAndResultColor 
+   * @param {Map<string, string>} cMap 
+   */
   constructor(
     themeName,
     operatorButtonsColor,
@@ -55,16 +65,6 @@ class Themes {
   _getColorMap() {
     return this.colorMap;
   }
-
-  // _displayColors() {
-  //   document.getElementById("op-bttns-color").value =
-  //     this._getOperatorButtonsColor();
-  //   document.getElementById("digit-bttns-color").value =
-  //     this._getDigitsButtonsColor();
-  //   document.getElementById("background-color").value =
-  //     this._getBackgroundColor();
-  //   document.getElementById("border-color").value = this._getBorderColor();
-  // }
 }
 
 /* default theme */
