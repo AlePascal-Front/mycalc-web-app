@@ -15,7 +15,7 @@ const personalizeForm = document.querySelector(".personalize-form");
 const selectOptions = document.getElementById("color-theme");
 const opaque = document.querySelector(".opaque");
 const currentThemePara = document.getElementById("current-theme");
-const loggerContainer = document.querySelector(".logger-container");
+// const loggerContainer = document.querySelector(".logger-container");
 
 let currentNumInDisplay = toString(numDisplay.value);
 let operatorsRegExp = /[+\−×÷]/g; /* '//' is key to declare reg exp */
@@ -106,10 +106,10 @@ function getNewTheme(c) {
 /**
  * function that handles updating the calculator display and also
  * handles situation when there's already a '.' in the display.
- * @param {string} val - symbol inputted by the user 
+ * @param {string} val - symbol inputted by the user
  * @returns {void}
  */
-function updateDisplay(val) {
+function updateDisplay(val, inputDevice) {
   if (isMaxInput) return;
 
   if (didWeReturnResult) {
@@ -117,16 +117,30 @@ function updateDisplay(val) {
     updateResultBool();
   }
 
-  const input = val.textContent;
-
-  // Si está vacío, simplemente asigna
-  if (!numDisplay.value) {
-    numDisplay.value = input;
-    currentNumInDisplay = input;
-    return;
-  }
-
+  const input = val;
   let currentNumInDisplayArr = currentNumInDisplay.split(operatorsRegExp);
+  if (inputDevice === "buttons") {
+    // Si está vacío, simplemente asigna
+    if (!numDisplay.value) {
+      numDisplay.value = input;
+      currentNumInDisplay = input;
+      return;
+    }
+
+    numDisplay.value += input;
+    // handle case when user is about to enter a '.' symbol more than one time
+    if (currentNumInDisplayArr.length > 0 && input.trim() === ".") {
+      if (
+        currentNumInDisplayArr[currentNumInDisplayArr.length - 1].includes(".")
+      ) {
+        return;
+      }
+    }
+  } else if (inputDevice === "keyboard") {
+    if (!numDisplay.value) {
+      numDisplay.value = numDisplay.value;
+    }
+  }
 
   if (currentNumInDisplayArr.length > 0 && input.trim() === ".") {
     if (
@@ -135,10 +149,10 @@ function updateDisplay(val) {
       return;
     }
   }
-
   // Si es un número normal, simplemente concatena
-  numDisplay.value += input;
-  currentNumInDisplay += input;
+  currentNumInDisplay += numDisplay.value;
+  console.log(`currentNumInDisplay: ${currentNumInDisplay}`);
+  console.log(`numDisplay.value: ${numDisplay.value}`);
 }
 
 /**
@@ -204,7 +218,7 @@ function deleteLastNum() {
 }
 
 /**
- * Clears the display of the calculator. 
+ * Clears the display of the calculator.
  */
 function doAllClear() {
   currentNumInDisplay = "";
@@ -220,10 +234,10 @@ function doAllClear() {
  */
 function appendOperationSign(val) {
   if (didWeReturnResult) {
-    numDisplay.value = "0" + val.textContent.trim();
+    numDisplay.value = "0" + val.trim();
     return;
   }
-  const trimmedString = val.textContent.trim();
+  const trimmedString = val.trim();
   numDisplay.value += trimmedString;
   currentNumInDisplay += trimmedString;
 }
@@ -300,7 +314,7 @@ function getAllThemeClasses() {
 
 /**
  * Utility function that handles cases to ensure that x variable is always an array of elements
- * @param {Element | Element[] | NodeList | HTMLCollection} elemOrList - List or single element which will be evaluated whether its a node list or array of elements 
+ * @param {Element | Element[] | NodeList | HTMLCollection} elemOrList - List or single element which will be evaluated whether its a node list or array of elements
  * @returns {Element[]}
  */
 function toNodeArray(elemOrList) {
@@ -315,8 +329,8 @@ function toNodeArray(elemOrList) {
  * Configures styles for every given element
  * @param {Element[] | Element} elem - One or various DOM elements to modify
  * @param {string[] | string} newClasses - New classes to be applied
- * @param {Themes[]} allThemes - List or set of available themes 
- * @returns {void} 
+ * @param {Themes[]} allThemes - List or set of available themes
+ * @returns {void}
  */
 function setUpStyleClasses(elem, newClasses, allThemes = []) {
   const nodes = toNodeArray(elem);
@@ -331,7 +345,7 @@ function setUpStyleClasses(elem, newClasses, allThemes = []) {
 
 /**
  * Setups a consistent path to set up a selected theme by the user
- * @param {string} newT 
+ * @param {string} newT
  * @returns {void}
  */
 function setNewStyles(newT) {
@@ -371,20 +385,43 @@ function getChosenOption() {
   return selectOptions.options[selectOptions.selectedIndex].text;
 }
 
+// function handleScrollReset(currentScrollbotto) {
+//   const scrollable = document.getElementById("scrollable-logger");
+// }
+
 function sendToLogger(result, expression) {
+  const scrollable = document.getElementById("scrollable-logger");
   const loggerTemplate = getTemplate("log-template");
-  const expressionParagraph = loggerTemplate.querySelector(".logger-container__expression");
-  const loggerResult = loggerTemplate.querySelector(".logger-container__result");
-  
+  const expressionParagraph = loggerTemplate.querySelector(
+    ".logger-container__expression"
+  );
+  const loggerResult = loggerTemplate.querySelector(
+    ".logger-container__result"
+  );
+  const loggerWrapper = mainContainer.querySelector(
+    ".logger-container__wrapper"
+  );
+
+  // case where user clicks again result bttn after having logged the answer
+  if (expression === "") return;
+
   expressionParagraph.textContent = expression;
   loggerResult.textContent = `${result} =`;
-  loggerContainer.prepend(loggerTemplate);
+  loggerWrapper.insertAdjacentElement(
+    "beforeend",
+    loggerTemplate.firstElementChild
+  );
+  scrollable.scrollTo({
+    top: scrollable.scrollHeight,
+    left: 0,
+    behavior: "smooth",
+  });
 }
 
 // start to add eventListeners
 numButtons.forEach((val) => {
   val.addEventListener("click", () => {
-    updateDisplay(val);
+    updateDisplay(val.textContent, "buttons");
   });
 });
 
@@ -407,7 +444,7 @@ deleteButtons.allClear.addEventListener("click", () => {
 
 operationButtons.forEach((val) => {
   val.addEventListener("click", () => {
-    appendOperationSign(val);
+    appendOperationSign(val.textContent);
     handleMaxInput();
   });
 });
@@ -485,7 +522,6 @@ applyBttn.addEventListener("click", () => {
   let confirm = window.confirm(
     `Are you sure that you want to apply ${newTheme._getThemeName()}?`
   );
-
   debugger;
   if (!confirm) {
     return;
@@ -496,6 +532,11 @@ applyBttn.addEventListener("click", () => {
   console.log(currentTheme);
 });
 
+function isValid(val) {
+  // this regExp looks up for any digits and '.' character
+  return /^\d*\.?\d*$/.test(val);
+}
+
 console.log(selectOptions.options);
 
 resetBttn.addEventListener("click", () => {
@@ -505,5 +546,39 @@ resetBttn.addEventListener("click", () => {
 });
 
 cancelBttn.addEventListener("click", showHidePersonalizeForm);
+document.addEventListener("DOMContentLoaded", () => {
+  numDisplay.focus();
+});
 
-// might as well introduce parenthesis (PEMDAS order)
+numDisplay.addEventListener("keydown", (e) => {
+  let keyPressed = e.key;
+
+  numDisplay.addEventListener("input", () => {
+    let value = numDisplay.value;
+
+    // 'backspace' breaks this condition so another guard had to be added
+    if (!isValid(value) && keyPressed !== "Backspace") {
+      console.log("input 'prevenido'");
+      numDisplay.value = numDisplay.value.slice(0, numDisplay.value.length - 1);
+      return;
+    }
+  });
+  console.log(keyPressed);
+  if (keyPressed === "Backspace") {
+    deleteLastNum();
+  } else if (
+    keyPressed === "/" ||
+    keyPressed === "+" ||
+    keyPressed === "-" ||
+    keyPressed === "*"
+  ) {
+    let operationMap = {
+      "/": "÷",
+      "+": "+",
+      "-": "−",
+      "*": "×",
+    };
+    appendOperationSign(operationMap[keyPressed]);
+  } else if (/^\d*\.?\d*$/.test(keyPressed))
+    updateDisplay(keyPressed, "keyboard");
+});
