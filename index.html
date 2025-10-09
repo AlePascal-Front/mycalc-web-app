@@ -92,10 +92,9 @@
             </div>
           </div>
         </div>
-          <button class="personalize-form__btn" id="apply">Apply</button>
-          <button class="personalize-form__btn" id="reset">Reset</button>
-          <button class="personalize-form__btn" id="cancel">Cancel</button>
-        </div>
+        <button class="personalize-form__btn" id="apply">Apply</button>
+        <button class="personalize-form__btn" id="reset">Reset</button>
+        <button class="personalize-form__btn" id="cancel">Cancel</button>
       </div>
     </form>
     <nav class="nav">
@@ -122,7 +121,9 @@
       <button class="nav__button" id="about">About</button>
     </nav>
     <main class="main">
-      <div class="logger-container"></div>
+      <div class="logger-container">
+        <div class="logger-container__wrapper" id="scrollable-logger"></div>
+      </div>
       <div class="main__calc-container">
         <!-- reminder to investigate what is 'aria-disabled' -->
         <input
@@ -191,9 +192,10 @@
       </p>
     </footer>
     <template id="log-template">
-      <div class="logger-container__info">
-        <div class="logger-container__result"></div>
-        <div class="logger-container__expression"></div>
+        <div class="logger-container__info">
+          <div class="logger-container__result"></div>
+          <div class="logger-container__expression"></div>
+        </div>
       </div>
     </template>
   </body>
