@@ -1,8 +1,0 @@
-TODO:
-    [X] - Documentar funciones y clases. 
-    [X] - Re diseñar las reglas CSS del logger para lograr que las expresiones se vayan
-         apilando empezando desde el primer hijo. 
-    [] - Pobrar casos donde las expresiones sean más largas de lo habitual y que estas se añadan al logger. (en proceso)
-    [X] - Hacer que el usuario pueda escribir expresiones a través del teclado. (en proceso)
-    [] - Agregar orden de operaciones PEMDAS. Esto es: permitir al usuario introducir 
-         parentesis, válidar si dichos parentesis son válidos y computar un resultado en consecuencia. (en proceso)
