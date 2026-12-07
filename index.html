@@ -8,95 +8,6 @@
     <script src="scripts/main.js" type="module" defer></script>
   </head>
   <body>
-    <div class="opaque"></div>
-    <form class="personalize-form">
-      <div class="personalize-form__container">
-        <h1 class="personalize-form__title">Personalize</h1>
-        <div class="personalize-form__color-theme">
-          <label for="color-theme" class="personalize-form__label"
-            >Select theme:</label
-          >
-          <select
-            name="color-theme"
-            class="personalize-form__select"
-            id="color-theme"
-          >
-            <option>MyCalc Theme</option>
-            <option>iOS Classic</option>
-            <option>Night Mode</option>
-            <option>Monokai Dev</option>
-            <option>Matrix Hacker</option>
-            <option>Pastel Dream</option>
-            <option>GameBoy Retro</option>
-            <option>Solarized Light</option>
-          </select>
-          <p class="personalize-form__current-theme" id="current-theme">
-            Current theme:
-          </p>
-          <div class="personalize-form__current-colors">
-            <div class="personalize-form__inner-container">
-              <p class="personalize-form__color-paragraph">
-                Operator buttons color:
-              </p>
-              <input
-                type="color"
-                class="personalize-form__color"
-                name="operator-buttons-color"
-                id="op-bttns-color"
-                disabled
-              />
-            </div>
-            <div class="personalize-form__inner-container">
-              <p class="personalize-form__color-paragraph">
-                Digits buttons color:
-              </p>
-              <input
-                type="color"
-                class="personalize-form__color"
-                name="digits-buttons-color"
-                id="digit-bttns-color"
-                disabled
-              />
-            </div>
-            <div class="personalize-form__inner-container">
-              <p class="personalize-form__color-paragraph">Background color:</p>
-              <input
-                type="color"
-                class="personalize-form__color"
-                name="background-color"
-                id="background-color"
-                disabled
-              />
-            </div>
-            <div class="personalize-form__inner-container">
-              <p class="personalize-form__color-paragraph">Border color:</p>
-              <input
-                type="color"
-                class="personalize-form__color"
-                name="border-color"
-                id="border-color"
-                disabled
-              />
-            </div>
-            <div class="personalize-form__inner-container">
-              <p class="personalize-form__color-paragraph">
-                All clear, delete and result color:
-              </p>
-              <input
-                type="color"
-                class="personalize-form__color"
-                name="all-clear-delete-result-color"
-                id="all-clear-color"
-                disabled
-              />
-            </div>
-          </div>
-        </div>
-        <button class="personalize-form__btn" id="apply">Apply</button>
-        <button class="personalize-form__btn" id="reset">Reset</button>
-        <button class="personalize-form__btn" id="cancel">Cancel</button>
-      </div>
-    </form>
     <nav class="nav">
       <div class="nav__container">
         <!-- this should be centered -->
@@ -117,7 +28,6 @@
         </svg>
         <h1 class="nav__page-title">MyCalc</h1>
       </div>
-      <button class="nav__button" id="personalize">Personalize</button>
       <button class="nav__button" id="about">About</button>
     </nav>
     <main class="main">
