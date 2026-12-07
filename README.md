@@ -1,14 +1,12 @@
 # MyCalc
 
 MyCalc is a web page that aims to provide a user-friendly calculator to perform operations such as addition, substraction, division and multiplication.
-In addition to this, there's also a plan to serve tools to customize stuff such as calculator main and secondary colors from different themes and even
-show and hiding logs of operations and results.
 
 ## Future features
 
-- [] Use of fully functional basic calculator (capacity to perform addition, substraction, division and multiplication).
-- [] Ability to switch from basic calculator to "advanced" calculator (capacity to perform trigonometric funcstions, factorial and more)
-- [] Panel called "Configuration" which will provide the user the possibility of changing the colors of the calculator and show or hide log.
+- [x] Use of fully functional basic calculator (capacity to perform addition, substraction, division and multiplication).
+- [] Ability to calculate expressions with parenthesis and exponentation. 
+- [] Ability to switch from basic calculator to "advanced" calculator (perform trigonometric functions, factorial and more).
 
 ## Technologies used
 
